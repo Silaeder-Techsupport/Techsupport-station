@@ -1,34 +1,34 @@
 <template>
     <div>
-      <div style="color:#9fb4c9; margin-bottom:8px">Drag and drop to reorder</div>
+      <div style="color:#9fb4c9; margin-bottom:8px">{{ t('playlist.queue') }}</div>
       <ul class="playlist" ref="listEl">
         <li v-for="(t, i) in state.playlist.tracks" :key="t.name" :data-id="i">
           <span>{{ t.name }}</span>
           <span>
-            <button class="btn" @click="play(i)">▶</button>
-            <button class="btn" title="Move to trash" @click="toTrash(i)">🗑</button>
+            <button class="btn" @click="play(i)">{{ t('playlist.play') }}</button>
+            <button class="btn" :title="t('playlist.trash')" @click="toTrash(i)">🗑</button>
           </span>
         </li>
       </ul>
       <div class="row">
         <select class="select" v-model="newTrack">
-          <option value="" disabled>Select file…</option>
+          <option value="" disabled>{{ t('files.upload') }}…</option>
           <option v-for="f in filesOptions" :key="f" :value="f">{{ f }}</option>
         </select>
-        <button class="btn primary" @click="add">Add</button>
-        <button class="btn" @click="stop">Stop</button>
+        <button class="btn primary" @click="add">{{ t('playlist.play') }}</button>
+        <button class="btn" @click="stop">{{ t('playlist.stop') }}</button>
       </div>
       <div style="margin-top:16px">
-        <div style="color:#9fb4c9; margin-bottom:8px">Trash</div>
+        <div style="color:#9fb4c9; margin-bottom:8px">{{ t('playlist.trash') }}</div>
         <ul class="playlist">
           <li v-for="(t, i) in (state.playlist.trash || [])" :key="t.name + i">
             <span>{{ t.name }}</span>
             <span>
-              <button class="btn" title="Restore" @click="restore(i)">↩</button>
+              <button class="btn" :title="t('playlist.restore')" @click="restore(i)">↩</button>
             </span>
           </li>
         </ul>
-        <button class="btn" @click="emptyTrash" :disabled="!(state.playlist.trash && state.playlist.trash.length)">Empty Trash</button>
+        <button class="btn" @click="emptyTrash" :disabled="!(state.playlist.trash && state.playlist.trash.length)">{{ t('playlist.empty') }}</button>
       </div>
     </div>
 </template>
@@ -36,8 +36,11 @@
 import axios from 'axios'
 import Sortable from 'sortablejs'
 import { onMounted, ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useStore } from '../main'
 import { apiUrl } from '../lib/api'
+
+const { t } = useI18n()
 const state = useStore()
 const listEl = ref()
 let sortable

@@ -1,31 +1,34 @@
 <template>
   <div>
     <div class="dropzone" @dragover.prevent @drop.prevent="onDrop">
-      Upload audio
+      {{ t('files.upload') }}
     </div>
       <div class="row" style="margin-top:8px">
         <input type="file" ref="fileInput" style="display:none" @change="onPick" />
-        <button class="btn" @click="browse">Choose file</button>
+        <button class="btn" @click="browse">{{ t('files.upload') }}</button>
       </div>
     <div style="margin-top:12px">
       <div v-for="f in state.files" :key="f" class="file" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
         <span>{{ f }}</span>
         <span>
-          <button class="btn" @click="addToPlaylist(f)">Add to playlist</button>
-          <button class="btn" @click="del(f)">Delete</button>
+          <button class="btn" @click="addToPlaylist(f)">{{ t('playlist.title') }}</button>
+          <button class="btn" @click="del(f)">{{ t('files.delete') }}</button>
         </span>
       </div>
     </div>
     <div class="row" style="margin-top:10px">
-      <button class="btn" @click="refresh">Refresh</button>
+      <button class="btn" @click="refresh">{{ t('obs.refresh') }}</button>
     </div>
   </div>
 </template>
 <script setup>
 import axios from 'axios'
 import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useStore } from '../main'
 import { apiUrl } from '../lib/api'
+
+const { t } = useI18n()
 const state = useStore()
 const fileInput = ref(null)
 

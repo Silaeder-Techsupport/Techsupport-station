@@ -2,6 +2,7 @@ import { createApp, reactive, provide, inject } from 'vue'
 import App from './App.vue'
 import axios from 'axios'
 import { wsUrl, apiUrl } from './lib/api'
+import i18n from './i18n'
 
 // Simple store using provide/inject
 const state = reactive({
@@ -15,6 +16,7 @@ const StoreSymbol = Symbol('store')
 export const useStore = () => inject(StoreSymbol)
 
 const app = createApp(App)
+app.use(i18n)
 app.provide(StoreSymbol, state)
 app.mount('#app')
 
