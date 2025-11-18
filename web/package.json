@@ -1,0 +1,21 @@
+{
+  "name": "techsupport-station-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "vue": "^3.4.38",
+    "sortablejs": "^1.15.2",
+    "vue-i18n": "^9.13.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.8",
+    "@vitejs/plugin-vue": "^5.1.4"
+  }
+}

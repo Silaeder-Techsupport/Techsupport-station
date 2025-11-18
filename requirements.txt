@@ -1,0 +1,10 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+aiofiles==23.2.1
+python-multipart==0.0.9
+pydantic==2.9.2
+python-osc==1.8.3
+obs-websocket-py==1.0
+obsws-python==1.7.0
+nest-asyncio==1.6.0
+python-dotenv==1.0.0
